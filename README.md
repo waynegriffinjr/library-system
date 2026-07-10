@@ -44,3 +44,15 @@ pip install sqlalchemy
 
 ### 3. Add data / Launch CLI
 
+
+## Learning Objectives Demonstrated
+- Relational database modeling
+- Many-to-many and one-to-many relationships
+- ORM querying and filtering
+- CRUD operations
+- CLI application design
+- Error handling and user-friendly messaging
+
+## Author
+Created by Wayne Griffin  
+Blanchester, OH
