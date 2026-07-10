@@ -1,46 +1,46 @@
-# Module 3 Project: Library Management System
+# Library Management System
 
-## Setup
+A Python + SQLAlchemy project that models a real-world library backend with full CRUD operations, relational database design, and a menu-driven command-line interface. This system manages authors, books, borrowers, checkouts, returns, overdue tracking, and genre analytics.
 
-1. Activate your virtual environment:
-   ```bash
-   source venv/bin/activate   # Mac/Linux
-   venv\Scripts\activate      # Windows
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Seed the database with sample data:
-   ```bash
-   python seed_data.py
-   ```
-4. Launch the CLI:
-   ```bash
-   python cli.py
-   ```
+## Overview
+The Library Management System demonstrates core backend engineering concepts: ORM modeling, many-to-many and one-to-many relationships, database querying, error handling, and CLI-driven workflows. It was built as part of Coding Temple’s Module 3 curriculum to showcase practical database skills and Python application structure.
 
-## What You're Building
+## Features
+- Add and manage authors  
+- Add books with genres, ISBNs, and publication details  
+- Register borrowers with contact information  
+- Check out books (sets availability and due dates)  
+- Return books (sets return date and restores availability)  
+- Search books by author (case-insensitive)  
+- View overdue books  
+- View most popular genres by checkout count  
+- Seed script for preloading authors, books, borrowers, and checkouts  
 
-A command-line library management system backed by SQLAlchemy. You'll implement:
+## Project Structure
+library-system/
+│
+├── library_system.py      # Models, CRUD functions, and queries
+├── cli.py                 # Interactive command-line interface
+├── seed_data.py           # Database seeding script
+├── library-system.db      # SQLite database (auto-generated)
+└── README.md              # Project documentation
 
-- **Models** (`library_system.py`): Book, Author, Borrower, Genre with proper relationships
-- **CRUD operations**: Add books/borrowers, check out and return books
-- **Queries**: Search by author, find overdue books, most popular genres
-- **CLI** (`cli.py`): A menu-driven interface for all operations
 
-## Schema
+## Technologies Used
+- Python 3.14  
+- SQLAlchemy ORM  
+- SQLite  
+- Datetime / Timedelta  
+- Command-Line Interface (CLI)
 
-- **Author**: id, name, bio (optional)
-- **Genre**: id, name (unique)
-- **Book**: id, title, isbn (unique), published_year, author_id (FK), available (bool). Many-to-many with Genre.
-- **Borrower**: id, name, email (unique), phone (optional)
-- **Checkout**: id, book_id (FK), borrower_id (FK), checkout_date, due_date, return_date (NULL if not returned)
+## Running the Application
+### 1. Create and activate a virtual environment
+```bash
+python -m venv venv
+source venv/bin/activate
 
-## File Overview
+### 2. Install Dependencies
+pip install sqlalchemy
 
-| File | Your Job |
-|------|----------|
-| `library_system.py` | Implement SQLAlchemy models and all database functions |
-| `cli.py` | Implement the menu handler functions (loop provided) |
-| `seed_data.py` | Add seed data to test your system |
+### 3. Add data / Launch CLI
+
